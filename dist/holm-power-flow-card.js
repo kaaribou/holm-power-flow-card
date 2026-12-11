@@ -15,10 +15,10 @@
  * https://github.com/kaaribou/holm-power-flow-card — licence MIT
  */
 (() => {
-const VERSION = "1.4.0";
+const VERSION = "1.5.0";
 // ---- traductions (fr, en, de, es, it, nl, pt, pl) ----
 const I18N = {
-  fr: { d: "j", m12: "12 mois", dates: "Dates…", consumption: "Consommation", power: "Puissance", details: "Détails", close: "Fermer", from: "Du", to: "au", show: "Afficher",
+  fr: { today: "Aujourd'hui", yesterday: "Hier", l_history_ranges: "Raccourcis de l'historique", h_history_ranges: "Dans l'ordre voulu. Vos propres durées aussi : 12h, 3d, 14d… (« Dates… » reste toujours disponible)", d: "j", m12: "12 mois", dates: "Dates…", consumption: "Consommation", power: "Puissance", details: "Détails", close: "Fermer", from: "Du", to: "au", show: "Afficher",
     loading: "Chargement…", hist_unavail: "Historique indisponible", no_data: "Aucune donnée sur cette période.", total: "Total", est_cost: "Coût estimé", at_price: "à {p} €/kWh",
     avg_per: "Moyenne / {u}", u_hour: "h", u_day: "jour", u_month: "mois", peak: "Pic", cons_per: "Consommation par {u}", per_hour: "heure", per_day: "jour", per_month: "mois",
     current: "Actuel", buy_peak: "Pic d'achat", sell_peak: "Pic de revente", bought: "Acheté", sold: "Revendu", grid_buy: "Achat au réseau", resale: "Revente",
@@ -39,7 +39,7 @@ const I18N = {
     l_language: "Langue", auto: "Automatique (profil)", sec_sensors: "Capteurs", sec_labels: "Infos sous les icônes", sec_devices: "Appareils actifs", sec_colors: "Couleurs",
     td_color: "Couleur du réseau (HC / HP)", td_label: "Repère « Heures creuses » / « Heures pleines »", td_both: "Couleur et repère",
     card_name: "HOLM – Flux de puissance compact", card_desc: "Solaire → Maison ⇄ Réseau en temps réel, totaux du jour et graphiques au toucher, avec les appareils actifs" },
-  en: { d: "d", m12: "12 months", dates: "Dates…", consumption: "Consumption", power: "Power", details: "Details", close: "Close", from: "From", to: "to", show: "Show",
+  en: { today: "Today", yesterday: "Yesterday", l_history_ranges: "History shortcuts", h_history_ranges: "In the order you want. Your own durations too: 12h, 3d, 14d… (\"Dates…\" is always available)", d: "d", m12: "12 months", dates: "Dates…", consumption: "Consumption", power: "Power", details: "Details", close: "Close", from: "From", to: "to", show: "Show",
     loading: "Loading…", hist_unavail: "History unavailable", no_data: "No data for this period.", total: "Total", est_cost: "Estimated cost", at_price: "at {p} €/kWh",
     avg_per: "Average / {u}", u_hour: "h", u_day: "day", u_month: "month", peak: "Peak", cons_per: "Consumption per {u}", per_hour: "hour", per_day: "day", per_month: "month",
     current: "Now", buy_peak: "Import peak", sell_peak: "Export peak", bought: "Imported", sold: "Exported", grid_buy: "Grid import", resale: "Export",
@@ -60,7 +60,7 @@ const I18N = {
     l_language: "Language", auto: "Automatic (profile)", sec_sensors: "Sensors", sec_labels: "Info under the icons", sec_devices: "Active devices", sec_colors: "Colours",
     td_color: "Grid colour (off-peak / peak)", td_label: "“Off-peak” / “Peak” label", td_both: "Colour and label",
     card_name: "HOLM – Compact power flow", card_desc: "Solar → Home ⇄ Grid in real time, today's totals and charts on tap, with active devices" },
-  de: { d: "T", m12: "12 Monate", dates: "Daten…", consumption: "Verbrauch", power: "Leistung", details: "Details", close: "Schließen", from: "Von", to: "bis", show: "Anzeigen",
+  de: { today: "Heute", yesterday: "Gestern", l_history_ranges: "Verlaufs-Schnellwahl", h_history_ranges: "In der gewünschten Reihenfolge. Auch eigene Dauern: 12h, 3d, 14d… („Daten…“ bleibt immer verfügbar)", d: "T", m12: "12 Monate", dates: "Daten…", consumption: "Verbrauch", power: "Leistung", details: "Details", close: "Schließen", from: "Von", to: "bis", show: "Anzeigen",
     loading: "Wird geladen…", hist_unavail: "Verlauf nicht verfügbar", no_data: "Keine Daten für diesen Zeitraum.", total: "Gesamt", est_cost: "Geschätzte Kosten", at_price: "zu {p} €/kWh",
     avg_per: "Durchschnitt / {u}", u_hour: "h", u_day: "Tag", u_month: "Monat", peak: "Spitze", cons_per: "Verbrauch pro {u}", per_hour: "Stunde", per_day: "Tag", per_month: "Monat",
     current: "Aktuell", buy_peak: "Bezugsspitze", sell_peak: "Einspeisespitze", bought: "Bezogen", sold: "Eingespeist", grid_buy: "Netzbezug", resale: "Einspeisung",
@@ -81,7 +81,7 @@ const I18N = {
     l_language: "Sprache", auto: "Automatisch (Profil)", sec_sensors: "Sensoren", sec_labels: "Infos unter den Symbolen", sec_devices: "Aktive Geräte", sec_colors: "Farben",
     td_color: "Netzfarbe (NT / HT)", td_label: "Hinweis „Niedertarif“ / „Hochtarif“", td_both: "Farbe und Hinweis",
     card_name: "HOLM – Kompakter Energiefluss", card_desc: "Solar → Haus ⇄ Netz in Echtzeit, Tagessummen und Diagramme per Tippen, mit aktiven Geräten" },
-  es: { d: "d", m12: "12 meses", dates: "Fechas…", consumption: "Consumo", power: "Potencia", details: "Detalles", close: "Cerrar", from: "Del", to: "al", show: "Mostrar",
+  es: { today: "Hoy", yesterday: "Ayer", l_history_ranges: "Accesos rápidos del historial", h_history_ranges: "En el orden que quieras. También tus propias duraciones: 12h, 3d, 14d… («Fechas…» siempre está disponible)", d: "d", m12: "12 meses", dates: "Fechas…", consumption: "Consumo", power: "Potencia", details: "Detalles", close: "Cerrar", from: "Del", to: "al", show: "Mostrar",
     loading: "Cargando…", hist_unavail: "Historial no disponible", no_data: "No hay datos en este periodo.", total: "Total", est_cost: "Coste estimado", at_price: "a {p} €/kWh",
     avg_per: "Media / {u}", u_hour: "h", u_day: "día", u_month: "mes", peak: "Pico", cons_per: "Consumo por {u}", per_hour: "hora", per_day: "día", per_month: "mes",
     current: "Actual", buy_peak: "Pico de compra", sell_peak: "Pico de venta", bought: "Comprado", sold: "Vendido", grid_buy: "Compra a la red", resale: "Venta",
@@ -102,7 +102,7 @@ const I18N = {
     l_language: "Idioma", auto: "Automático (perfil)", sec_sensors: "Sensores", sec_labels: "Info bajo los iconos", sec_devices: "Dispositivos activos", sec_colors: "Colores",
     td_color: "Color de la red (valle / punta)", td_label: "Indicación «Horas valle» / «Horas punta»", td_both: "Color e indicación",
     card_name: "HOLM – Flujo de potencia compacto", card_desc: "Solar → Casa ⇄ Red en tiempo real, totales del día y gráficos al tocar, con los dispositivos activos" },
-  it: { d: "g", m12: "12 mesi", dates: "Date…", consumption: "Consumo", power: "Potenza", details: "Dettagli", close: "Chiudi", from: "Dal", to: "al", show: "Mostra",
+  it: { today: "Oggi", yesterday: "Ieri", l_history_ranges: "Scorciatoie della cronologia", h_history_ranges: "Nell'ordine desiderato. Anche durate personalizzate: 12h, 3d, 14d… («Date…» è sempre disponibile)", d: "g", m12: "12 mesi", dates: "Date…", consumption: "Consumo", power: "Potenza", details: "Dettagli", close: "Chiudi", from: "Dal", to: "al", show: "Mostra",
     loading: "Caricamento…", hist_unavail: "Cronologia non disponibile", no_data: "Nessun dato per questo periodo.", total: "Totale", est_cost: "Costo stimato", at_price: "a {p} €/kWh",
     avg_per: "Media / {u}", u_hour: "h", u_day: "giorno", u_month: "mese", peak: "Picco", cons_per: "Consumo per {u}", per_hour: "ora", per_day: "giorno", per_month: "mese",
     current: "Attuale", buy_peak: "Picco di prelievo", sell_peak: "Picco di immissione", bought: "Prelevato", sold: "Immesso", grid_buy: "Prelievo dalla rete", resale: "Immissione",
@@ -123,7 +123,7 @@ const I18N = {
     l_language: "Lingua", auto: "Automatica (profilo)", sec_sensors: "Sensori", sec_labels: "Info sotto le icone", sec_devices: "Dispositivi attivi", sec_colors: "Colori",
     td_color: "Colore della rete (fuori punta / punta)", td_label: "Indicazione «Fuori punta» / «Ore di punta»", td_both: "Colore e indicazione",
     card_name: "HOLM – Flusso di potenza compatto", card_desc: "Solare → Casa ⇄ Rete in tempo reale, totali del giorno e grafici al tocco, con i dispositivi attivi" },
-  nl: { d: "d", m12: "12 maanden", dates: "Datums…", consumption: "Verbruik", power: "Vermogen", details: "Details", close: "Sluiten", from: "Van", to: "tot", show: "Tonen",
+  nl: { today: "Vandaag", yesterday: "Gisteren", l_history_ranges: "Snelkoppelingen geschiedenis", h_history_ranges: "In de gewenste volgorde. Ook eigen periodes: 12h, 3d, 14d… („Datums…” blijft altijd beschikbaar)", d: "d", m12: "12 maanden", dates: "Datums…", consumption: "Verbruik", power: "Vermogen", details: "Details", close: "Sluiten", from: "Van", to: "tot", show: "Tonen",
     loading: "Laden…", hist_unavail: "Geschiedenis niet beschikbaar", no_data: "Geen gegevens voor deze periode.", total: "Totaal", est_cost: "Geschatte kosten", at_price: "tegen {p} €/kWh",
     avg_per: "Gemiddeld / {u}", u_hour: "u", u_day: "dag", u_month: "maand", peak: "Piek", cons_per: "Verbruik per {u}", per_hour: "uur", per_day: "dag", per_month: "maand",
     current: "Nu", buy_peak: "Afnamepiek", sell_peak: "Teruglevering-piek", bought: "Afgenomen", sold: "Teruggeleverd", grid_buy: "Afname van het net", resale: "Teruglevering",
@@ -144,7 +144,7 @@ const I18N = {
     l_language: "Taal", auto: "Automatisch (profiel)", sec_sensors: "Sensoren", sec_labels: "Info onder de pictogrammen", sec_devices: "Actieve apparaten", sec_colors: "Kleuren",
     td_color: "Kleur van het net (dal / piek)", td_label: "Label ‘Daltarief’ / ‘Piektarief’", td_both: "Kleur en label",
     card_name: "HOLM – Compacte energiestroom", card_desc: "Zon → Huis ⇄ Net in realtime, dagtotalen en grafieken met een tik, met actieve apparaten" },
-  pt: { d: "d", m12: "12 meses", dates: "Datas…", consumption: "Consumo", power: "Potência", details: "Detalhes", close: "Fechar", from: "De", to: "a", show: "Mostrar",
+  pt: { today: "Hoje", yesterday: "Ontem", l_history_ranges: "Atalhos do histórico", h_history_ranges: "Na ordem que quiser. Também as suas durações: 12h, 3d, 14d… («Datas…» está sempre disponível)", d: "d", m12: "12 meses", dates: "Datas…", consumption: "Consumo", power: "Potência", details: "Detalhes", close: "Fechar", from: "De", to: "a", show: "Mostrar",
     loading: "A carregar…", hist_unavail: "Histórico indisponível", no_data: "Sem dados neste período.", total: "Total", est_cost: "Custo estimado", at_price: "a {p} €/kWh",
     avg_per: "Média / {u}", u_hour: "h", u_day: "dia", u_month: "mês", peak: "Pico", cons_per: "Consumo por {u}", per_hour: "hora", per_day: "dia", per_month: "mês",
     current: "Atual", buy_peak: "Pico de compra", sell_peak: "Pico de venda", bought: "Comprado", sold: "Vendido", grid_buy: "Compra à rede", resale: "Venda",
@@ -165,7 +165,7 @@ const I18N = {
     l_language: "Idioma", auto: "Automático (perfil)", sec_sensors: "Sensores", sec_labels: "Info sob os ícones", sec_devices: "Dispositivos ativos", sec_colors: "Cores",
     td_color: "Cor da rede (vazio / cheias)", td_label: "Indicação «Horas de vazio» / «Horas cheias»", td_both: "Cor e indicação",
     card_name: "HOLM – Fluxo de potência compacto", card_desc: "Solar → Casa ⇄ Rede em tempo real, totais do dia e gráficos ao toque, com os dispositivos ativos" },
-  pl: { d: "d", m12: "12 mies.", dates: "Daty…", consumption: "Zużycie", power: "Moc", details: "Szczegóły", close: "Zamknij", from: "Od", to: "do", show: "Pokaż",
+  pl: { today: "Dziś", yesterday: "Wczoraj", l_history_ranges: "Skróty historii", h_history_ranges: "W wybranej kolejności. Także własne okresy: 12h, 3d, 14d… („Daty…” jest zawsze dostępne)", d: "d", m12: "12 mies.", dates: "Daty…", consumption: "Zużycie", power: "Moc", details: "Szczegóły", close: "Zamknij", from: "Od", to: "do", show: "Pokaż",
     loading: "Ładowanie…", hist_unavail: "Historia niedostępna", no_data: "Brak danych w tym okresie.", total: "Razem", est_cost: "Szacowany koszt", at_price: "po {p} €/kWh",
     avg_per: "Średnio / {u}", u_hour: "h", u_day: "dzień", u_month: "mies.", peak: "Szczyt", cons_per: "Zużycie na {u}", per_hour: "godzinę", per_day: "dzień", per_month: "miesiąc",
     current: "Teraz", buy_peak: "Szczyt poboru", sell_peak: "Szczyt oddawania", bought: "Pobrano", sold: "Oddano", grid_buy: "Pobór z sieci", resale: "Oddawanie",
@@ -202,13 +202,26 @@ const setLoc = (hass, c) => { const l = langOf(hass, c); const p = hass?.locale?
 //   energy: [statistic_id…] (kWh, ajoutés),  energyNeg: [statistic_id…] (soustraits),  energyOut: [statistic_id…] (revente, réseau)
 //   price: €/kWh (estimation du coût, mode énergie), outColor, defaultRange, bat: true (libellés charge / décharge)
 // })
-if (!customElements.get("holm-energy-chart-v1c")) {
+if (!customElements.get("holm-energy-chart-v1d")) {
   const frc = (v, d = 1) => Number(v).toLocaleString(NUMLOC, { minimumFractionDigits: d, maximumFractionDigits: d });
   const escc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fW = (w) => (Math.abs(w) >= 1000 ? `${frc(w / 1000, Math.abs(w) >= 10000 ? 1 : 2)} kW` : `${frc(w, 0)} W`);
   const fK = (k) => `${frc(k, Math.abs(k) < 10 ? 2 : 1)} kWh`;
   const day0 = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
   const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  // raccourcis : today, yesterday, 6h, 48h, 3d, 14d… (« j » accepté pour « d »)
+  const RANGE_RE = /^(\d{1,4})(h|d)$/;
+  const DEF_RANGES = ["today", "6h", "24h", "48h", "7d"];
+  const rangeList = (v) => {
+    const raw = Array.isArray(v) ? v : typeof v === "string" ? v.split(/[,;\s]+/) : [];
+    const out = [];
+    for (let x of raw) {
+      x = String(x).trim().toLowerCase().replace(/\s+/g, "").replace(/j$/, "d").replace(/^aujourd'?hui$/, "today").replace(/^hier$/, "yesterday");
+      const m = RANGE_RE.exec(x);
+      if ((x === "today" || x === "yesterday" || (m && +m[1] > 0)) && !out.includes(x)) out.push(x);
+    }
+    return out.length ? out : DEF_RANGES;
+  };
   class HolmEnergyChart extends HTMLElement {
     constructor() {
       super();
@@ -221,8 +234,9 @@ if (!customElements.get("holm-energy-chart-v1c")) {
       this._hass = hass; this._o = o; this._data = null; this._l = o.lang || langOf(hass);
       this._ranges = o.mode === "energy"
         ? [["24h", "24 h"], ["7d", "7 " + this._t("d")], ["30d", "30 " + this._t("d")], ["12m", this._t("m12")], ["custom", this._t("dates")]]
-        : [["6h", "6 h"], ["24h", "24 h"], ["48h", "48 h"], ["7d", "7 " + this._t("d")], ["custom", this._t("dates")]];
-      this._r = o.defaultRange || (o.mode === "energy" ? "7d" : "24h");
+        : [...rangeList(o.ranges).map((k) => [k, this._rangeLabel(k)]), ["custom", this._t("dates")]];
+      const keys = this._ranges.map((x) => x[0]);
+      this._r = keys.includes(o.defaultRange) ? o.defaultRange : o.mode === "energy" ? "7d" : keys.includes("24h") ? "24h" : keys[0];
       const t = new Date();
       this._from = isoDay(new Date(t - 6 * 864e5)); this._to = isoDay(t);
       this._build();
@@ -268,10 +282,20 @@ if (!customElements.get("holm-energy-chart-v1c")) {
       }));
       r.querySelector(".ok").addEventListener("click", () => { this._from = r.getElementById("f").value; this._to = r.getElementById("t").value; this._load(); });
     }
+    _rangeLabel(k) {
+      if (k === "today" || k === "yesterday") return this._t(k);
+      const m = RANGE_RE.exec(k);
+      return m[2] === "h" ? `${m[1]} h` : `${m[1]} ${this._t("d")}`;
+    }
     _span() {
       const now = new Date();
-      const H = { "6h": 6, "24h": 24, "48h": 48, "7d": 168 };
-      if (this._o.mode === "power" && H[this._r]) return { start: new Date(now - H[this._r] * 3600e3), end: now };
+      // graphique de puissance (tout sauf le mode « energy ») : durées glissantes, aujourd'hui, hier (#6)
+      if (this._o.mode !== "energy") {
+        if (this._r === "today") return { start: day0(now), end: now };
+        if (this._r === "yesterday") { const e = day0(now); return { start: day0(new Date(+e - 12 * 3600e3)), end: e }; }
+        const m = RANGE_RE.exec(this._r || "");
+        if (m) return { start: new Date(now - Number(m[1]) * (m[2] === "h" ? 1 : 24) * 3600e3), end: now };
+      }
       if (this._r === "24h") return { start: new Date(now - 24 * 3600e3), end: now };
       if (this._r === "7d") return { start: day0(new Date(now - 6 * 864e5)), end: now };
       if (this._r === "30d") return { start: day0(new Date(now - 29 * 864e5)), end: now };
@@ -530,11 +554,11 @@ if (!customElements.get("holm-energy-chart-v1c")) {
       @media (max-width:480px) { .bg { padding:8px; align-items:flex-end; } .dlg { border-radius:22px 22px 14px 14px; padding:12px; } }`;
     }
   }
-  customElements.define("holm-energy-chart-v1c", HolmEnergyChart);
+  customElements.define("holm-energy-chart-v1d", HolmEnergyChart);
 }
 const openEnergyChart = (hass, o) => {
-  let dlg = document.querySelector("holm-energy-chart-v1c");
-  if (!dlg) { dlg = document.createElement("holm-energy-chart-v1c"); document.body.appendChild(dlg); }
+  let dlg = document.querySelector("holm-energy-chart-v1d");
+  if (!dlg) { dlg = document.createElement("holm-energy-chart-v1d"); document.body.appendChild(dlg); }
   dlg.open(hass, o);
 };
 
@@ -648,6 +672,7 @@ class HolmPowerFlowCard extends HTMLElement {
     }
     if (!o.power || (Array.isArray(o.power) && !o.power.length)) return o.entity && this._more(o.entity);
     o.lang = this._lang; setLoc(this._hass, this._c);
+    o.mode = "power"; o.ranges = c.history_ranges; o.defaultRange = c.history_default;
     openEnergyChart(this._hass, o);
   }
   _ent(k) {
@@ -935,6 +960,9 @@ const SCHEMA = [
     { name: "show_frame", selector: { boolean: {} } },
   ] },
   { name: "show_totals", selector: { boolean: {} } },
+  { name: "history_ranges", selector: { select: { multiple: true, custom_value: true, reorder: true, options: [
+    { value: "today", label: "today" }, { value: "yesterday", label: "yesterday" }, ...["1h", "3h", "6h", "12h", "24h", "48h"].map((v) => ({ value: v, label: v.replace("h", " h") })),
+    ...["3d", "7d", "14d", "30d"].map((v) => ({ value: v, label: v })) ] } } },
   { type: "expandable", title: "sec_sensors", icon: "mdi:flash", flatten: true, schema: [
     { name: "solar_power", selector: { entity: { domain: S } } }, { name: "grid_power", selector: { entity: { domain: S } } },
     { name: "export_power", selector: { entity: { domain: S } } }, { name: "home_power", selector: { entity: { domain: S } } },
@@ -963,9 +991,10 @@ const SCHEMA = [
 ];
 // libellés du schéma traduits (titres de sections, options) — les noms de LANG_NAMES restent tels quels
 const localize = (sc, l) => sc.map((x) => { const o = { ...x }; if (o.title) o.title = tr(l, o.title); if (o.schema) o.schema = localize(o.schema, l);
-  if (o.selector?.select && o.name !== "language") o.selector = { select: { ...o.selector.select, options: o.selector.select.options.map((op) => ({ ...op, label: tr(l, op.label) })) } };
+  if (o.selector?.select && o.name !== "language") o.selector = { select: { ...o.selector.select, options: o.selector.select.options.map((op) => ({ ...op, label: /^\d+d$/.test(op.label) ? `${parseInt(op.label, 10)} ${tr(l, "d")}` : tr(l, op.label) })) } };
   if (o.name === "language") o.selector = { select: { ...o.selector.select, options: o.selector.select.options.map((op) => (op.value ? op : { ...op, label: tr(l, "auto") })) } };
   return o; });
+const HIST_DEF = ["today", "6h", "24h", "48h", "7d"];
 const DEFAULTS = { tariff_display: "color", show_countdown: true, show_totals: true, threshold: 20, curve_factor: 1, show_devices: true, max_devices: 10, device_threshold: 15, show_device_names: false, show_frame: true, battery_invert: false };
 class HolmPowerFlowCardEditor extends HTMLElement {
   setConfig(c) { const j = JSON.stringify(c); this._config = JSON.parse(j); if (j === this._last && this._f) return; this._build(); }
@@ -974,11 +1003,13 @@ class HolmPowerFlowCardEditor extends HTMLElement {
     if (!this._hass || !this._config) return;
     const c = this._config, data = { ...DEFAULTS, ...c }, l = langOf(this._hass, c);
     data.language = c.language || "";
+    data.history_ranges = Array.isArray(c.history_ranges) && c.history_ranges.length ? c.history_ranges : typeof c.history_ranges === "string" ? c.history_ranges.split(/[,;\s]+/).filter(Boolean) : HIST_DEF;
     for (const k of COLORS) data[k] = hex2rgb(c[k] || DEF[k]);
     if (typeof c.hc_price === "string" && isNaN(Number(c.hc_price))) { data.hc_price_entity = c.hc_price; delete data.hc_price; }
     this.innerHTML = "";
     const f = (this._f = document.createElement("ha-form"));
     f.hass = this._hass; f.schema = localize(SCHEMA, l); f.data = data; f.computeLabel = (s) => tr(l, "l_" + s.name);
+    f.computeHelper = (s) => (s.name === "history_ranges" ? tr(l, "h_history_ranges") : undefined);
     f.addEventListener("value-changed", (ev) => {
       ev.stopPropagation();
       const v = ev.detail.value, o = { ...this._config };
@@ -986,6 +1017,7 @@ class HolmPowerFlowCardEditor extends HTMLElement {
         if (COLORS.includes(k)) { const h = rgb2hex(val); if (!h || h === DEF[k]) delete o[k]; else o[k] = h; continue; }
         if (k === "hc_price_entity") { if (val) o.hc_price = val; else if (typeof o.hc_price === "string") delete o.hc_price; continue; }
         if (k === "hc_price" && (val === "" || val == null) && typeof o.hc_price === "string") continue;
+        if (k === "history_ranges") { const d = Array.isArray(val) ? val : []; if (!d.length || d.join() === HIST_DEF.join()) delete o[k]; else o[k] = d; continue; }
         if (val === "" || val === undefined || val === null || DEFAULTS[k] === val) delete o[k]; else o[k] = val;
       }
       const relang = (o.language || "") !== (this._config.language || "");

@@ -22,7 +22,7 @@ HOLM Power Flow Card shows the **real-time power flow** between your solar panel
 - 💶 **Off-peak / peak hours**: current period and kWh price, as a colour or spelled out, plus a **countdown** to the next change. With [HOLM HP/HC](https://github.com/kaaribou/holm-tarif), it's automatic.
 - 🔌 **Active devices**: the Energy dashboard devices currently drawing power, sorted by power, with an automatically chosen icon (washing machine, oven, water heater, TV, air conditioning…).
 - 🧮 **Today's totals** under the nodes: kWh imported ↓ and exported ↑, produced by the sun, consumed by the house.
-- 📈 **Charts on tap**: tap a node or a device to open its power chart (6 h, 24 h, 48 h, 7 d or custom dates).
+- 📈 **Charts on tap**: tap a node or a device to open its power chart (today, 6 h, 24 h, 48 h, 7 d, your own shortcuts or custom dates).
 - 🎨 Custom colours, optional card frame, adjustable link curvature.
 - 🌍 **8 languages**: English, French, German, Spanish, Italian, Dutch, Portuguese and Polish.
 
@@ -34,7 +34,17 @@ HOLM Power Flow Card shows the **real-time power flow** between your solar panel
 
 ---
 
-### 🆕 What's new in 1.4.0
+### 🆕 What's new in 1.5.0
+
+- 🐛 **Charts: 6 h and 48 h showed 7 days** ([#6](https://github.com/kaaribou/holm-power-flow-card/issues/6), thanks to [@monvoisinjeanlouis-hash](https://github.com/monvoisinjeanlouis-hash)): these two periods fell back to "custom dates" (the last 7 days). They now show the last 6 or 48 hours.
+- 📅 **"Today" shortcut** (since midnight) in the charts, added by default.
+- ⚙️ **Your own shortcuts**: new `history_ranges` option, also in the editor. Pick and order the periods offered (today, yesterday, 1 h to 48 h, 3 to 30 days) or type your own (`12h`, `3d`, `14d`…). See [History shortcuts](#history-shortcuts).
+
+| Shortcuts in the chart | Setting in the editor |
+|---|---|
+| ![Shortcuts](docs/images/historique-raccourcis.png) | ![Editor](docs/images/editeur-raccourcis.png) |
+
+### What's new in 1.4.0
 
 - 🔋 **The battery joins the flow** ([#4](https://github.com/kaaribou/holm-power-flow-card/issues/4), thanks to [@monvoisinjeanlouis-hash](https://github.com/monvoisinjeanlouis-hash) for [PR #5](https://github.com/kaaribou/holm-power-flow-card/pull/5)): a **Battery** node between solar and home, with its power, state of charge and today's totals. See [The battery](#the-battery).
 - 🏠 With a battery, the home shows how **self-powered** it is ("75% self-powered": share covered by solar and battery) and the ring shows the battery's share.
@@ -73,7 +83,7 @@ Live power remains the main value; right below, each node now shows its **total 
 
 Tap **Solar**, **Home**, **Grid** or an **active device** to open a chart panel:
 
-- periods **6 h · 24 h · 48 h · 7 d** or **custom dates**;
+- periods **today · 6 h · 24 h · 48 h · 7 d** (or [your own shortcuts](#history-shortcuts)) or **custom dates**;
 - power curve, with **export below the axis** (in its own colour) for the grid;
 - key figures: **now**, **min / max** (or import peak / export peak), **average**, and the period's **energy** (**imported / exported** for the grid);
 - hover (or tap) the curve to read a value; ⓘ button for the Home Assistant more-info dialog.
@@ -142,6 +152,26 @@ It appears as soon as a **battery power sensor** is found in the Energy dashboar
 
 ---
 
+### History shortcuts
+
+At the top of the chart, a row of buttons picks the period shown. By default: **Today** (since midnight), **6 h**, **24 h**, **48 h**, **7 d**, then **Dates…** to pick a start and an end. The chart opens on **24 h** (or on the first shortcut if 24 h isn't in the list).
+
+With the `history_ranges` option (editor: "History shortcuts"), you choose the buttons and their order:
+
+| Value | Button | Period |
+|---|---|---|
+| `today` | Today | since midnight |
+| `yesterday` | Yesterday | all of yesterday, midnight to midnight |
+| `6h`, `12h`, `48h`… | 6 h, 12 h, 48 h | the last hours |
+| `3d`, `14d`, `30d`… | 3 d, 14 d, 30 d | the last days |
+
+```yaml
+type: custom:holm-power-flow-card
+history_ranges: [today, yesterday, 12h, 3d]
+```
+
+**Dates…** is always available last. The `history_default` option (YAML) picks the shortcut shown when a chart opens, e.g. `history_default: today`.
+
 ## Options
 
 | Option | Description | Default |
@@ -149,6 +179,8 @@ It appears as soon as a **battery power sensor** is found in the Energy dashboar
 | `title` | Title above the flow | — |
 | `language` | Card language: `fr`, `en`, `de`, `es`, `it`, `nl`, `pt`, `pl` | the profile's |
 | `show_frame` | Show the card frame | `true` |
+| `history_ranges` | Chart shortcuts, in order: `today`, `yesterday`, `6h`, `3d`… ([details](#history-shortcuts)) | `[today, 6h, 24h, 48h, 7d]` |
+| `history_default` | Shortcut shown when a chart opens | `24h` |
 | `show_totals` | Today's totals under the nodes (imported / exported, produced, consumed, discharged / charged) | `true` |
 | `battery_power` | Battery power (W or kW): positive = discharging, negative = charging | Energy dashboard |
 | `battery_soc` | Battery state of charge (%) | — |

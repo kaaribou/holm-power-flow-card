@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+- **Correctif** ([#6](https://github.com/kaaribou/holm-power-flow-card/issues/6)) : dans les graphiques, **6 h** et **48 h** affichaient les 7 derniers jours (la carte n'indiquait pas au graphique qu'il s'agissait d'une courbe de puissance, et ces deux périodes retombaient sur les dates au choix).
+- **Raccourci « Aujourd'hui »** (depuis minuit), ajouté par défaut ; « Hier » disponible aussi.
+- **Raccourcis personnalisés** : option `history_ranges` (éditeur : « Raccourcis de l'historique »), liste ordonnée de `today`, `yesterday`, `Nh`, `Nd` ; option `history_default` pour la période à l'ouverture.
+- Composant graphique renommé `holm-energy-chart-v1d`. Traductions dans les 8 langues.
+
 ## 1.4.0
 - **Batterie** ([#4](https://github.com/kaaribou/holm-power-flow-card/issues/4), contribution de @monvoisinjeanlouis-hash, [PR #5](https://github.com/kaaribou/holm-power-flow-card/pull/5)) : nœud **Batterie** entre le solaire et la maison, affiché dès qu'un capteur de puissance batterie est trouvé dans le tableau Énergie ou indiqué (`battery_power`, `battery_soc`, `battery_invert`, `battery_color`, rubrique « Batterie » de l'éditeur).
   - Flux : charge au soleil, décharge vers la maison, charge depuis le réseau ; le solaire direct passe sous la batterie (pas d'arc, hauteur de carte inchangée).

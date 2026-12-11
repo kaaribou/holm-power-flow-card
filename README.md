@@ -22,7 +22,7 @@ HOLM Power Flow Card affiche le **flux de puissance en temps réel** entre vos p
 - 💶 **Heures creuses / pleines** : période et prix du kWh en cours, en couleur ou en toutes lettres, et le **décompte** jusqu'au prochain changement. Avec [HOLM HP/HC](https://github.com/kaaribou/holm-tarif), c'est automatique.
 - 🔌 **Appareils actifs** : les appareils du tableau Énergie qui consomment, triés par puissance, avec une icône choisie automatiquement (lave-linge, four, chauffe-eau, TV, clim…).
 - 🧮 **Totaux du jour** sous les nœuds : kWh achetés ↓ et revendus ↑ au réseau, produits par le solaire, consommés par la maison.
-- 📈 **Graphiques au toucher** : un toucher sur un nœud ou un appareil ouvre son graphique de puissance (6 h, 24 h, 48 h, 7 j ou dates au choix).
+- 📈 **Graphiques au toucher** : un toucher sur un nœud ou un appareil ouvre son graphique de puissance (aujourd'hui, 6 h, 24 h, 48 h, 7 j, vos propres raccourcis ou dates au choix).
 - 🎨 Couleurs personnalisables, cadre de carte facultatif, courbure des liaisons réglable.
 
 | En plein soleil (revente) | Soleil + réseau en heures creuses | Le soir, heures pleines |
@@ -31,7 +31,17 @@ HOLM Power Flow Card affiche le **flux de puissance en temps réel** entre vos p
 
 ---
 
-### 🆕 Nouveautés de la 1.4.0
+### 🆕 Nouveautés de la 1.5.0
+
+- 🐛 **Graphiques : 6 h et 48 h affichaient 7 jours** ([#6](https://github.com/kaaribou/holm-power-flow-card/issues/6), merci à [@monvoisinjeanlouis-hash](https://github.com/monvoisinjeanlouis-hash)) : ces deux périodes retombaient sur les « dates au choix » (les 7 derniers jours). Elles affichent maintenant bien les 6 ou 48 dernières heures.
+- 📅 **Raccourci « Aujourd'hui »** (depuis minuit) dans les graphiques, ajouté par défaut.
+- ⚙️ **Vos propres raccourcis** : nouvelle option `history_ranges`, aussi dans l'éditeur. Choisissez et ordonnez les périodes proposées (aujourd'hui, hier, 1 h à 48 h, 3 à 30 jours) ou tapez les vôtres (`12h`, `3d`, `14d`…). Voir [Les raccourcis de l'historique](#les-raccourcis-de-lhistorique).
+
+| Raccourcis dans le graphique | Réglage dans l'éditeur |
+|---|---|
+| ![Raccourcis](docs/images/historique-raccourcis.png) | ![Éditeur](docs/images/editeur-raccourcis.png) |
+
+### Nouveautés de la 1.4.0
 
 - 🔋 **La batterie entre dans le flux** ([#4](https://github.com/kaaribou/holm-power-flow-card/issues/4), merci à [@monvoisinjeanlouis-hash](https://github.com/monvoisinjeanlouis-hash) pour la [PR #5](https://github.com/kaaribou/holm-power-flow-card/pull/5)) : un nœud **Batterie** entre le solaire et la maison, avec sa puissance, son niveau de charge et ses totaux du jour. Voir [La batterie](#la-batterie).
 - 🏠 Avec une batterie, la maison affiche son **autonomie** (« 75 % autonome » : part couverte par le solaire et la batterie) et l'anneau montre la part de la batterie.
@@ -70,7 +80,7 @@ La puissance en direct reste la valeur principale ; juste en dessous, chaque nœ
 
 Un toucher sur **Solaire**, **Maison**, **Réseau** ou un **appareil actif** ouvre un panneau graphique :
 
-- périodes **6 h · 24 h · 48 h · 7 j** ou **dates au choix** ;
+- périodes **aujourd'hui · 6 h · 24 h · 48 h · 7 j** (ou [vos propres raccourcis](#les-raccourcis-de-lhistorique)) ou **dates au choix** ;
 - courbe de puissance, avec la **revente sous l'axe** (dans sa couleur) pour le réseau ;
 - chiffres clés : **actuel**, **min / max** (ou pic d'achat / pic de revente), **moyenne**, et l'**énergie** de la période (**acheté / revendu** pour le réseau) ;
 - survol (ou toucher) de la courbe pour lire une valeur ; bouton ⓘ pour la fenêtre d'informations de Home Assistant.
@@ -139,6 +149,26 @@ Elle apparaît dès qu'un **capteur de puissance batterie** est trouvé dans le 
 
 ---
 
+### Les raccourcis de l'historique
+
+En haut du graphique, une rangée de boutons choisit la période affichée. Par défaut : **Aujourd'hui** (depuis minuit), **6 h**, **24 h**, **48 h**, **7 j**, puis **Dates…** pour choisir un début et une fin. Le graphique s'ouvre sur **24 h** (ou sur le premier raccourci si 24 h n'est pas dans la liste).
+
+Avec l'option `history_ranges` (éditeur : « Raccourcis de l'historique »), vous choisissez les boutons et leur ordre :
+
+| Valeur | Bouton | Période |
+|---|---|---|
+| `today` | Aujourd'hui | depuis minuit |
+| `yesterday` | Hier | la journée d'hier, de minuit à minuit |
+| `6h`, `12h`, `48h`… | 6 h, 12 h, 48 h | les dernières heures |
+| `3d`, `14d`, `30d`… (`3j` accepté) | 3 j, 14 j, 30 j | les derniers jours |
+
+```yaml
+type: custom:holm-power-flow-card
+history_ranges: [today, yesterday, 12h, 3d]
+```
+
+**Dates…** reste toujours disponible en dernier. L'option `history_default` (YAML) choisit le raccourci affiché à l'ouverture, par exemple `history_default: today`.
+
 ## Options
 
 | Option | Description | Par défaut |
@@ -146,6 +176,8 @@ Elle apparaît dès qu'un **capteur de puissance batterie** est trouvé dans le 
 | `title` | Titre au-dessus du flux | — |
 | `language` | Langue de la carte : `fr`, `en`, `de`, `es`, `it`, `nl`, `pt`, `pl` | celle du profil |
 | `show_frame` | Afficher le cadre de la carte | `true` |
+| `history_ranges` | Raccourcis des graphiques, dans l'ordre : `today`, `yesterday`, `6h`, `3d`… ([détails](#les-raccourcis-de-lhistorique)) | `[today, 6h, 24h, 48h, 7d]` |
+| `history_default` | Raccourci affiché à l'ouverture d'un graphique | `24h` |
 | `show_totals` | Totaux du jour sous les nœuds (acheté / revendu, produit, consommé, déchargé / chargé) | `true` |
 | `battery_power` | Puissance de la batterie (W ou kW) : positif = décharge, négatif = charge | tableau Énergie |
 | `battery_soc` | Niveau de charge de la batterie (%) | — |
