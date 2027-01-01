@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1
+- **Sécurité** (relecture HACS, [hacs/default#16763](https://github.com/hacs/default/pull/16763)) : état et unité des entités de libellé échappés (`solar_label`, `home_label`, `grid_label`) ; icône et couleur des appareils (`devices`) échappées.
+- Couleurs (`solar_color`, `home_color`, `grid_color`, `grid_hp_color`, `export_color`, `battery_color`, couleurs des appareils, fenêtre des graphiques) : seules les couleurs CSS valides sont acceptées, sinon la couleur par défaut.
+
 ## 1.5.0
 - **Correctif** ([#6](https://github.com/kaaribou/holm-power-flow-card/issues/6)) : dans les graphiques, **6 h** et **48 h** affichaient les 7 derniers jours (la carte n'indiquait pas au graphique qu'il s'agissait d'une courbe de puissance, et ces deux périodes retombaient sur les dates au choix).
 - **Raccourci « Aujourd'hui »** (depuis minuit), ajouté par défaut ; « Hier » disponible aussi.

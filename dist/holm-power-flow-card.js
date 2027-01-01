@@ -15,7 +15,15 @@
  * https://github.com/kaaribou/holm-power-flow-card — licence MIT
  */
 (() => {
-const VERSION = "1.5.0";
+const VERSION = "1.5.1";
+// HACS : une couleur venue de la configuration n'est utilisée que si c'est une couleur CSS valide (sinon la couleur par défaut)
+const safeColor = (v, def) => {
+  if (v == null || v === "") return def;
+  const c = String(v).trim();
+  if (!c || /[;{}<>"'\\]/.test(c)) return def;
+  if (typeof CSS !== "undefined" && CSS.supports) return CSS.supports("color", c) ? c : def;
+  return /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\)|hsla?\([\d\s.,%deg]+\)|var\(--[\w-]+\)|[a-z]+)$/i.test(c) ? c : def;
+};
 // ---- traductions (fr, en, de, es, it, nl, pt, pl) ----
 const I18N = {
   fr: { today: "Aujourd'hui", yesterday: "Hier", l_history_ranges: "Raccourcis de l'historique", h_history_ranges: "Dans l'ordre voulu. Vos propres durées aussi : 12h, 3d, 14d… (« Dates… » reste toujours disponible)", d: "j", m12: "12 mois", dates: "Dates…", consumption: "Consommation", power: "Puissance", details: "Détails", close: "Fermer", from: "Du", to: "au", show: "Afficher",
@@ -254,7 +262,7 @@ if (!customElements.get("holm-energy-chart-v1d")) {
     _build() {
       const o = this._o;
       this.shadowRoot.innerHTML = `<style>${HolmEnergyChart.css()}</style>
-        <div class="bg" style="--ac:${o.color || "#0abfbf"};--out:${o.outColor || "#9b6fd6"}"><div class="dlg" role="dialog" aria-label="${escc(o.name)}">
+        <div class="bg" style="--ac:${escc(safeColor(o.color, "#0abfbf"))};--out:${escc(safeColor(o.outColor, "#9b6fd6"))}"><div class="dlg" role="dialog" aria-label="${escc(o.name)}">
           <div class="hd"><div class="ico"><ha-icon icon="${escc(o.icon || "mdi:flash")}"></ha-icon></div>
             <div class="tt"><b>${escc(o.name)}</b><small>${escc(o.subtitle || this._t(o.mode === "energy" ? "consumption" : "power"))}</small></div>
             ${o.entity ? `<button class="det" title="${this._t("details")}"><ha-icon icon="mdi:information-outline"></ha-icon></button>` : ""}
@@ -582,6 +590,8 @@ const DUR = [0, 3.4, 2.4, 1.7, 1.2, 0.85];
 class HolmPowerFlowCard extends HTMLElement {
   setConfig(c) {
     this._c = { threshold: 20, show_totals: true, show_devices: true, max_devices: 10, device_threshold: 15, show_device_names: false, show_frame: true, ...c };
+    // HACS : couleurs validées avant d'aller dans le CSS de la carte
+    Object.keys(this._c).forEach((k) => { if (/_color$/.test(k)) { const v = safeColor(this._c[k], DEF[k]); if (v === undefined) delete this._c[k]; else this._c[k] = v; } });
     this._sig = null;
     if (this._src) this._build(); else if (this._hass && !this._inited) this._init();
   }
@@ -855,7 +865,7 @@ class HolmPowerFlowCard extends HTMLElement {
     const id = this._c[key];
     if (id === false || id === "none") return "";
     if (id) { const s = this._hass.states[id]; if (!s) return ""; const u = s.attributes.unit_of_measurement || ""; const n = parseFloat(s.state);
-      return `${isNaN(n) ? s.state : fr(n, Math.abs(n) < 10 ? 2 : 1)}${u ? " " + u : ""}`; }
+      return esc(`${isNaN(n) ? s.state : fr(n, Math.abs(n) < 10 ? 2 : 1)}${u ? " " + u : ""}`); }
     return def;
   }
   _update(force) {
@@ -936,7 +946,7 @@ class HolmPowerFlowCard extends HTMLElement {
       const html = list.map((d) => {
         const name = d.name || this._hass.states[d.entity]?.attributes.friendly_name || d.entity;
         const [a, u] = fmtW(d.w);
-        return `<div class="dv" data-e="${esc(d.entity)}" title="${esc(name)}" style="--c:${d.color || c.home_color || DEF.home_color};--a:${(d.w / mx).toFixed(2)}"><ha-icon icon="${d.icon || iconFor(name)}"></ha-icon>${c.show_device_names ? `<i>${esc(name)}</i>` : ""}<b>${a} ${u}</b></div>`;
+        return `<div class="dv" data-e="${esc(d.entity)}" title="${esc(name)}" style="--c:${esc(safeColor(d.color, c.home_color || DEF.home_color))};--a:${(d.w / mx).toFixed(2)}"><ha-icon icon="${esc(d.icon || iconFor(name))}"></ha-icon>${c.show_device_names ? `<i>${esc(name)}</i>` : ""}<b>${a} ${u}</b></div>`;
       }).join("");
       if (html !== this._devSig) { this._devSig = html; sr.querySelector(".devs").innerHTML = html; }
     }

@@ -34,7 +34,11 @@ HOLM Power Flow Card shows the **real-time power flow** between your solar panel
 
 ---
 
-### 🆕 What's new in 1.5.0
+### 🆕 What's new in 1.5.1
+
+- 🔒 **Security** (HACS review): the state and unit of a text entity chosen for a label (`solar_label`, `home_label`, `grid_label`), and the icon and colour of devices, are now escaped; colour options only accept valid CSS colours (otherwise the default colour). No visual change.
+
+### What's new in 1.5.0
 
 - 🐛 **Charts: 6 h and 48 h showed 7 days** ([#6](https://github.com/kaaribou/holm-power-flow-card/issues/6), thanks to [@monvoisinjeanlouis-hash](https://github.com/monvoisinjeanlouis-hash)): these two periods fell back to "custom dates" (the last 7 days). They now show the last 6 or 48 hours.
 - 📅 **"Today" shortcut** (since midnight) in the charts, added by default.

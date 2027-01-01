@@ -31,7 +31,11 @@ HOLM Power Flow Card affiche le **flux de puissance en temps réel** entre vos p
 
 ---
 
-### 🆕 Nouveautés de la 1.5.0
+### 🆕 Nouveautés de la 1.5.1
+
+- 🔒 **Sécurité** (relecture HACS) : l'état et l'unité d'une entité texte choisie pour un libellé (`solar_label`, `home_label`, `grid_label`), ainsi que l'icône et la couleur des appareils, sont maintenant échappés ; les options de couleur n'acceptent que des couleurs CSS valides (sinon la couleur par défaut). Rien ne change visuellement.
+
+### Nouveautés de la 1.5.0
 
 - 🐛 **Graphiques : 6 h et 48 h affichaient 7 jours** ([#6](https://github.com/kaaribou/holm-power-flow-card/issues/6), merci à [@monvoisinjeanlouis-hash](https://github.com/monvoisinjeanlouis-hash)) : ces deux périodes retombaient sur les « dates au choix » (les 7 derniers jours). Elles affichent maintenant bien les 6 ou 48 dernières heures.
 - 📅 **Raccourci « Aujourd'hui »** (depuis minuit) dans les graphiques, ajouté par défaut.
